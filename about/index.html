@@ -8,11 +8,38 @@ permalink: /about/index.html
 <header class="page-heading">
   <h1>关于</h1>
   <p class="lede">MCU 驱动、Linux、Qt 和工业通信。调试写成笔记，界面和逻辑做成可以打开的演示。</p>
-  <p class="about-contact"><a href="mailto:jwslove40@163.com">jwslove40@163.com</a><a href="https://github.com/single5240" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="{{ '/feed.xml' | relative_url }}">RSS</a></p>
+  <p class="about-contact"><a href="#contact-form">jwslove40@163.com</a><a href="https://github.com/single5240" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="{{ '/feed.xml' | relative_url }}">RSS</a></p>
 </header>
 
-<section class="about-guestbook" aria-labelledby="guestbook-title">
+<section class="about-guestbook" id="contact-form" aria-labelledby="guestbook-title">
   <h2 id="guestbook-title">私下联系</h2>
-  <p>技术探讨、文章建议或项目合作，可以通过电子邮件联系我。</p>
-  <p><a class="button" href="mailto:jwslove40@163.com">写邮件</a></p>
+  <p>技术探讨、文章建议或项目合作，在这里写好，直接发到 jwslove40@163.com。</p>
+  <form class="private-message-form" data-contact-form method="post" action="https://formsubmit.co/jwslove40@163.com" data-endpoint="https://formsubmit.co/ajax/jwslove40@163.com" accept-charset="UTF-8">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="contact-name">称呼 <span class="required" aria-hidden="true">*</span></label>
+        <input id="contact-name" name="name" type="text" maxlength="40" required autocomplete="name">
+      </div>
+      <div class="form-group">
+        <label for="contact-email">你的邮箱 <span class="required" aria-hidden="true">*</span></label>
+        <input id="contact-email" name="email" type="email" maxlength="80" required autocomplete="email" inputmode="email" spellcheck="false">
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="contact-subject">主题</label>
+      <input id="contact-subject" name="_subject" type="text" maxlength="80" autocomplete="off">
+    </div>
+    <div class="form-group">
+      <label for="contact-message">正文 <span class="required" aria-hidden="true">*</span></label>
+      <textarea id="contact-message" name="message" maxlength="4000" required rows="6"></textarea>
+    </div>
+    <input class="contact-honey" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_template" value="box">
+    <div class="form-actions">
+      <button type="submit" class="submit-btn">发送</button>
+      <p class="form-status" data-contact-status role="status" aria-live="polite"></p>
+    </div>
+  </form>
 </section>
+<script src="{{ '/assets/js/contact-form.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
