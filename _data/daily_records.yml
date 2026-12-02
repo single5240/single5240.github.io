@@ -1,0 +1,124 @@
+# type 为 movie 或 book。书籍可以只填 type、title、creator 和 note。
+# cover 为本地图片路径，cover_width 和 cover_height 填原始像素尺寸。
+# year 是作品发行年份。note 可以写自己的短评。
+entries:
+  - type: movie
+    title: "有答案的男子"
+    original_title: "The Man with the Answers"
+    original_language: en
+    creator: "斯特里奥斯·卡米蒂斯"
+    year: 2021
+    cover: /assets/images/daily/the-man-with-the-answers.jpg
+    cover_width: 591
+    cover_height: 886
+    cover_source: "https://peccadillo.film/pages/films/the-man-with-the-answers"
+
+  - type: movie
+    title: "上帝之国"
+    original_title: "God’s Own Country"
+    original_language: en
+    creator: "弗朗西斯·李"
+    year: 2017
+    cover: /assets/images/daily/gods-own-country.jpg
+    cover_width: 691
+    cover_height: 1024
+    cover_source: "https://www.samuelgoldwynfilms.com/gods-own-country/"
+
+  - type: movie
+    title: "金发男子"
+    original_title: "Un rubio"
+    original_language: es
+    creator: "马可·伯格"
+    year: 2019
+    cover: /assets/images/daily/the-blonde-one.jpg
+    cover_width: 950
+    cover_height: 1425
+    cover_source: "https://www.themoviedb.org/movie/581791-un-rubio/images/posters"
+
+  - type: movie
+    title: "夏威夷"
+    original_title: "Hawaii"
+    original_language: es
+    creator: "马可·伯格"
+    year: 2013
+    cover: /assets/images/daily/hawaii.jpg
+    cover_width: 950
+    cover_height: 1378
+    cover_source: "https://tlareleasing.com/films/hawaii/press/"
+
+  - type: movie
+    title: "妈咪"
+    original_title: "Mommy"
+    original_language: en
+    creator: "扎维尔·多兰"
+    year: 2014
+    cover: /assets/images/daily/mommy.jpg
+    cover_width: 509
+    cover_height: 755
+    cover_source: "https://www.impawards.com/intl/misc/2014/mommy_ver2.html"
+
+  - type: movie
+    title: "双面劳伦斯"
+    original_title: "Laurence Anyways"
+    original_language: en
+    creator: "扎维尔·多兰"
+    year: 2012
+    cover: /assets/images/daily/laurence-anyways.jpg
+    cover_width: 667
+    cover_height: 960
+    cover_source: "https://mk2films.com/en/film/laurence-anyways/"
+
+  - type: movie
+    title: "我杀了我妈妈"
+    original_title: "J’ai tué ma mère"
+    original_language: fr
+    creator: "扎维尔·多兰"
+    year: 2009
+    cover: /assets/images/daily/i-killed-my-mother.jpg
+    cover_width: 507
+    cover_height: 755
+    cover_source: "https://www.impawards.com/intl/canada/2009/jai_tue_ma_mere_ver2.html"
+
+  - type: movie
+    title: "幻想之爱"
+    original_title: "Les Amours imaginaires"
+    original_language: fr
+    creator: "扎维尔·多兰"
+    year: 2010
+    cover: /assets/images/daily/heartbeats.jpg
+    cover_width: 519
+    cover_height: 755
+    cover_source: "https://www.impawards.com/intl/canada/2010/les_amours_imaginaires.html"
+
+  - type: movie
+    title: "汤姆的农场旅行"
+    original_title: "Tom à la ferme"
+    original_language: fr
+    creator: "扎维尔·多兰"
+    year: 2013
+    cover: /assets/images/daily/tom-at-the-farm.jpg
+    cover_width: 639
+    cover_height: 923
+    cover_source: "https://mk2films.com/en/film/tom-at-the-farm/"
+
+  - type: movie
+    title: "只是世界尽头"
+    original_title: "Juste la fin du monde"
+    original_language: fr
+    creator: "扎维尔·多兰"
+    year: 2016
+    cover: /assets/images/daily/its-only-the-end-of-the-world.jpg
+    cover_width: 528
+    cover_height: 755
+    cover_source: "https://www.impawards.com/intl/misc/2016/juste_la_fin_du_monde_ver7.html"
+
+  - type: movie
+    title: "马蒂亚斯与马克西姆"
+    original_title: "Matthias et Maxime"
+    original_language: fr
+    creator: "扎维尔·多兰"
+    year: 2019
+    cover: /assets/images/daily/matthias-and-maxime.jpg
+    cover_width: 529
+    cover_height: 755
+    cover_source: "https://www.impawards.com/intl/canada/2019/matthias_et_maxime.html"
