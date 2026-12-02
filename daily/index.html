@@ -1,39 +1,30 @@
 ---
 layout: frame
-title: 读书与观影
-description: 我的读书与观影记录，收藏书籍、电影和短评。
+title: 读书记录
+description: 我的读书记录，收藏读过的书和短评。
 section: daily
 wide: true
 permalink: /daily/index.html
 ---
-{% assign records = site.data.daily_records.entries %}
+{% assign records = site.data.daily_records.entries | where: 'type', 'book' %}
 
 <div class="media-journal">
   <header class="media-journal-heading">
-    <h1>读书与观影</h1>
+    <h1>读书记录</h1>
   </header>
 
   {% if records.size > 0 %}
-  <div class="media-journal-toolbar" hidden>
-    <div class="media-journal-filters" role="group" aria-label="按类别筛选">
-      <button type="button" data-media-filter="all" aria-pressed="true">全部</button>
-      <button type="button" data-media-filter="movie" aria-pressed="false">电影</button>
-      <button type="button" data-media-filter="book" aria-pressed="false">读书</button>
-    </div>
-    <p class="media-journal-count" role="status">{{ records.size }} 条记录</p>
-  </div>
-
-  <ul class="media-journal-gallery" aria-label="书籍与电影">
+  <ul class="media-journal-gallery" aria-label="书籍">
     {% for record in records %}
     {% assign poster_loading = 'lazy' %}
     {% if forloop.index <= 4 %}{% assign poster_loading = 'eager' %}{% endif %}
-    <li class="media-journal-card" data-media-type="{{ record.type | escape }}">
+    <li class="media-journal-card">
       <article>
         {% if record.cover %}
           {% if record.cover_source %}
           <a class="media-journal-cover" href="{{ record.cover_source | escape }}" aria-label="查看《{{ record.title | escape }}》封面来源">
           {% endif %}
-          <img src="{{ record.cover | relative_url }}" alt="{{ record.title | escape }}{% if record.type == 'movie' %}发行海报{% else %}封面{% endif %}" width="{{ record.cover_width }}" height="{{ record.cover_height }}" loading="{{ poster_loading }}" decoding="async">
+          <img src="{{ record.cover | relative_url }}" alt="{{ record.title | escape }}封面" width="{{ record.cover_width }}" height="{{ record.cover_height }}" loading="{{ poster_loading }}" decoding="async">
           {% if record.cover_source %}</a>{% endif %}
         {% endif %}
         <div class="media-journal-copy">
@@ -51,47 +42,7 @@ permalink: /daily/index.html
     </li>
     {% endfor %}
   </ul>
-  <p class="media-journal-empty" hidden>读书记录还没有更新。</p>
   {% else %}
-  <p class="media-journal-empty">还没有读书或观影记录。</p>
+  <p class="media-journal-empty">暂无读书记录。</p>
   {% endif %}
 </div>
-
-{% if records.size > 0 %}
-<script>
-  (() => {
-    const toolbar = document.querySelector('.media-journal-toolbar');
-    const buttons = toolbar.querySelectorAll('[data-media-filter]');
-    const cards = document.querySelectorAll('[data-media-type]');
-    const gallery = document.querySelector('.media-journal-gallery');
-    const empty = document.querySelector('.media-journal-empty');
-    const count = toolbar.querySelector('[role="status"]');
-    const emptyMessages = {
-      all: '还没有读书或观影记录。',
-      movie: '电影记录还没有更新。',
-      book: '读书记录还没有更新。'
-    };
-
-    toolbar.addEventListener('click', (event) => {
-      const selected = event.target.closest('[data-media-filter]');
-      if (!selected) return;
-
-      const category = selected.dataset.mediaFilter;
-      let matches = 0;
-      buttons.forEach((button) => {
-        button.setAttribute('aria-pressed', String(button === selected));
-      });
-      cards.forEach((card) => {
-        card.hidden = category !== 'all' && card.dataset.mediaType !== category;
-        if (!card.hidden) matches += 1;
-      });
-      gallery.hidden = matches === 0;
-      empty.hidden = matches > 0;
-      empty.textContent = emptyMessages[category];
-      count.textContent = matches + ' 条记录';
-    });
-
-    toolbar.hidden = false;
-  })();
-</script>
-{% endif %}

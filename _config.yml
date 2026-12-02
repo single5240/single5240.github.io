@@ -46,6 +46,8 @@ highlighter: rouge
 kramdown:
   input: GFM
 exclude:
+  # 原观影海报目录不发布；读书封面请放在 assets/images/books/。
+  - assets/images/daily
   - Gemfile
   - Gemfile.lock
   - README.md
