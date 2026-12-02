@@ -247,12 +247,12 @@ ${navLinks}
 <!-- s5-news-header:end -->`;
 }
 
-function subbarBlock(weekId, date) {
+function subbarBlock(weekId, date, dailyNav) {
   return `<!-- s5-news-subbar:start -->
 <div class="ai-news-subbar-wrap">
   <div class="ai-news-subbar">
     <nav class="ai-news-breadcrumb" aria-label="路径导航">
-      <a href="/daily/index.html">日常</a>
+      <a href="${escapeHtml(dailyNav.url)}">${escapeHtml(dailyNav.label)}</a>
       <span class="sep" aria-hidden="true">/</span>
       <a href="/ai-news/index.html">AI 资讯</a>
       <span class="sep" aria-hidden="true">/</span>
@@ -295,6 +295,8 @@ export function prepareNewsHtml(html, { date, sources }) {
   }
   const config = siteConfig();
   const navItems = loadNavigation();
+  const dailyNav = navItems.find((item) => item.section === "daily");
+  if (!dailyNav) throw new Error("Missing daily navigation entry");
   let next = html;
   const markers = [
     "s5-news-chrome",
@@ -322,7 +324,7 @@ export function prepareNewsHtml(html, { date, sources }) {
 
   next = next.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(title)} | single5240</title>`);
   next = next.replace(/\s*<\/head>/i, `\n${chromeBlock({ title, description, canonical, weekId }, config)}\n</head>`);
-  next = next.replace(/<body([^>]*)>\s*/i, `<body$1>\n${headerBlock(navItems)}\n${subbarBlock(weekId, date)}\n`);
+  next = next.replace(/<body([^>]*)>\s*/i, `<body$1>\n${headerBlock(navItems)}\n${subbarBlock(weekId, date, dailyNav)}\n`);
 
   next = next.replace(/<main\s+class="am-sheet"([^>]*)>/i, (match, rest) => {
     if (rest.includes("id=")) return match;
