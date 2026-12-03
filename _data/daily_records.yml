@@ -25,6 +25,48 @@ entries:
     cover_height: 800
     cover_source: "https://book.douban.com/subject/34894039/"
 
+  - type: book
+    title: "文学回忆录"
+    creator: "木心口述、陈丹青笔录"
+    year: 2013
+    cover: /assets/images/books/literary-memoirs.webp
+    cover_width: 720
+    cover_height: 1033
+    cover_source: "https://book.douban.com/subject/35114633/"
+
+  - type: book
+    title: "挽救计划"
+    original_title: "Project Hail Mary"
+    original_language: en
+    creator: "安迪·威尔"
+    year: 2021
+    cover: /assets/images/books/project-hail-mary.webp
+    cover_width: 800
+    cover_height: 1198
+    cover_source: "https://book.douban.com/subject/35494160/"
+
+  - type: book
+    title: "月球城市"
+    original_title: "Artemis"
+    original_language: en
+    creator: "安迪·威尔"
+    year: 2017
+    cover: /assets/images/books/artemis.webp
+    cover_width: 600
+    cover_height: 800
+    cover_source: "https://book.douban.com/subject/35049754/"
+
+  - type: book
+    title: "火星救援"
+    original_title: "The Martian"
+    original_language: en
+    creator: "安迪·威尔"
+    year: 2011
+    cover: /assets/images/books/the-martian.webp
+    cover_width: 640
+    cover_height: 908
+    cover_source: "https://book.douban.com/subject/26586492/"
+
   - type: movie
     show_on_daily: true
     title: "有答案的男子"
