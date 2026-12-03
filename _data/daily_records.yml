@@ -1,4 +1,5 @@
 # type 为 movie 或 book。书籍可以只填 type、title、creator 和 note。
+# 仅 show_on_daily 为 true 的电影会出现在生活页。
 # cover 为本地图片路径，cover_width 和 cover_height 填原始像素尺寸。
 # year 是作品发行年份。note 可以写自己的短评。
 entries:
@@ -25,15 +26,28 @@ entries:
     cover_source: "https://book.douban.com/subject/34894039/"
 
   - type: movie
+    show_on_daily: true
     title: "有答案的男子"
     original_title: "The Man with the Answers"
     original_language: en
     creator: "斯特里奥斯·卡米蒂斯"
     year: 2021
-    cover: /assets/images/daily/the-man-with-the-answers.jpg
-    cover_width: 591
-    cover_height: 886
-    cover_source: "https://peccadillo.film/pages/films/the-man-with-the-answers"
+    cover: /assets/images/movies/the-man-with-the-answers.jpg
+    cover_width: 780
+    cover_height: 1170
+    cover_source: "https://www.themoviedb.org/movie/788669/images/posters"
+
+  - type: movie
+    show_on_daily: true
+    title: "宇航员恋人"
+    original_title: "Los amantes astronautas"
+    original_language: es
+    creator: "马可·伯格"
+    year: 2024
+    cover: /assets/images/movies/the-astronaut-lovers.jpg
+    cover_width: 1654
+    cover_height: 2362
+    cover_source: "https://fiwi-server2.ub.uzh.ch/browserecord_sub.php?id=V1059717"
 
   - type: movie
     title: "上帝之国"

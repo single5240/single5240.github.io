@@ -1,12 +1,14 @@
 ---
 layout: frame
 title: 生活
-description: 生活中的读书记录，收藏书籍与阅读短评。
+description: 生活中的读书与观影记录，收藏喜欢的书籍与电影。
 section: daily
 wide: true
 permalink: /daily/index.html
 ---
-{% assign records = site.data.daily_records.entries | where: 'type', 'book' %}
+{% assign books = site.data.daily_records.entries | where: 'type', 'book' %}
+{% assign movies = site.data.daily_records.entries | where: 'type', 'movie' | where: 'show_on_daily', true %}
+{% assign records = books | concat: movies %}
 
 <div class="media-journal">
   <header class="media-journal-heading">
@@ -14,7 +16,7 @@ permalink: /daily/index.html
   </header>
 
   {% if records.size > 0 %}
-  <ul class="media-journal-gallery" aria-label="书籍">
+  <ul class="media-journal-gallery" aria-label="书籍与电影">
     {% for record in records %}
     {% assign poster_loading = 'lazy' %}
     {% if forloop.index <= 4 %}{% assign poster_loading = 'eager' %}{% endif %}
@@ -43,6 +45,6 @@ permalink: /daily/index.html
     {% endfor %}
   </ul>
   {% else %}
-  <p class="media-journal-empty">暂无读书记录。</p>
+  <p class="media-journal-empty">暂无读书与观影记录。</p>
   {% endif %}
 </div>
