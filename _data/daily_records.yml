@@ -67,6 +67,28 @@ entries:
     cover_height: 908
     cover_source: "https://book.douban.com/subject/26586492/"
 
+  - type: book
+    title: "当黑帮老大的一天"
+    original_title: "Gang Leader for a Day"
+    original_language: en
+    creator: "素德·文卡特斯"
+    year: 2008
+    cover: /assets/images/books/gang-leader-for-a-day.webp
+    cover_width: 600
+    cover_height: 846
+    cover_source: "https://www.cite.com.tw/book?id=60009"
+
+  - type: book
+    title: "忧郁的热带"
+    original_title: "Tristes Tropiques"
+    original_language: fr
+    creator: "克洛德·列维-斯特劳斯"
+    year: 1955
+    cover: /assets/images/books/tristes-tropiques.webp
+    cover_width: 800
+    cover_height: 1135
+    cover_source: "https://book.douban.com/subject/36450499/"
+
   - type: movie
     show_on_daily: true
     title: "有答案的男子"
