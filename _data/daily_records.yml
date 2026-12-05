@@ -89,6 +89,61 @@ entries:
     cover_height: 1135
     cover_source: "https://book.douban.com/subject/36450499/"
 
+  - type: book
+    title: "厌女"
+    original_title: "女ぎらい"
+    original_language: ja
+    creator: "上野千鹤子"
+    year: 2010
+    cover: /assets/images/books/misogyny.webp
+    cover_width: 1000
+    cover_height: 1447
+    cover_source: "https://book.douban.com/subject/36314870/"
+
+  - type: book
+    title: "你当像鸟飞往你的山"
+    original_title: "Educated: A Memoir"
+    original_language: en
+    creator: "塔拉·韦斯特弗"
+    year: 2018
+    cover: /assets/images/books/educated.webp
+    cover_width: 800
+    cover_height: 800
+    cover_source: "https://detail.youzan.com/show/goods?alias=2xab2g8o76wk2"
+
+  - type: book
+    title: "性学三论"
+    original_title: "Drei Abhandlungen zur Sexualtheorie"
+    original_language: de
+    creator: "西格蒙德·弗洛伊德"
+    year: 1905
+    cover: /assets/images/books/three-essays-on-the-theory-of-sexuality.webp
+    cover_width: 984
+    cover_height: 1412
+    cover_source: "https://book.douban.com/subject/26319527/"
+
+  - type: book
+    title: "天真的人类学家"
+    original_title: "The Innocent Anthropologist"
+    original_language: en
+    creator: "奈吉尔·巴利"
+    year: 1983
+    cover: /assets/images/books/the-innocent-anthropologist.webp
+    cover_width: 1000
+    cover_height: 1573
+    cover_source: "https://book.douban.com/subject/37361120/"
+
+  - type: book
+    title: "悉达多"
+    original_title: "Siddhartha"
+    original_language: de
+    creator: "赫尔曼·黑塞"
+    year: 1922
+    cover: /assets/images/books/siddhartha.webp
+    cover_width: 853
+    cover_height: 1163
+    cover_source: "https://book.douban.com/subject/26980487/"
+
   - type: movie
     show_on_daily: true
     title: "有答案的男子"
