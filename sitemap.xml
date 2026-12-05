@@ -10,7 +10,7 @@ layout: null
   {% for path in new_pages %}
   <url><loc>{{ path | absolute_url }}</loc></url>
   {% endfor %}
-  {% assign sitemap_pages = site.articles %}
+  {% assign sitemap_pages = site.articles | concat: site.notes %}
   {% for item in sitemap_pages %}
   <url>
     <loc>{{ item.url | absolute_url }}</loc>

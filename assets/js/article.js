@@ -4,7 +4,7 @@
   try {
     const saved = sessionStorage.getItem('article-archive-return');
     const referrer = document.referrer ? new URL(document.referrer) : null;
-    if (saved && referrer?.origin === location.origin && referrer.pathname.endsWith('/articles/index.html')) {
+    if (saved && document.querySelector('[data-article-collection="articles"]') && referrer?.origin === location.origin && referrer.pathname.endsWith('/articles/index.html')) {
       const target = new URL(saved, location.origin);
       if (target.origin === location.origin && target.pathname === referrer.pathname) {
         document.querySelectorAll('.article-header > a, .reading-main > .back').forEach((link) => {

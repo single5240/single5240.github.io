@@ -19,11 +19,20 @@ defaults:
       section: daily
   - scope:
       path: ""
+      type: notes
+    values:
+      layout: article
+      section: daily
+  - scope:
+      path: ""
       type: skills
     values:
       layout: skill
       section: projects
 collections:
+  notes:
+    output: true
+    permalink: /daily/notes/:name.html
   articles:
     output: true
     permalink: /articles/:name.html

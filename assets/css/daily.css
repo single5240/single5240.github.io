@@ -18,6 +18,115 @@
   line-height: 1.14;
 }
 
+.journal-notes {
+  margin-bottom: clamp(36px, 6vw, 64px);
+  scroll-margin-top: 110px;
+}
+
+.journal-section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.journal-section-heading h2 {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 30px);
+  line-height: 1.3;
+}
+
+.journal-section-heading p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.journal-note-list {
+  display: grid;
+  gap: var(--journal-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.journal-note {
+  padding: clamp(20px, 3vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--raised-bg);
+  box-shadow: var(--panel-bevel), var(--shadow-small);
+  overflow-wrap: anywhere;
+}
+
+.journal-note-meta,
+.journal-note-footer,
+.journal-note-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+.journal-note-meta,
+.journal-note-tags {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.journal-note-meta time {
+  font-variant-numeric: tabular-nums;
+}
+
+.journal-note-category {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--alt-bg);
+  color: var(--body-copy);
+}
+
+.journal-note h3 {
+  margin: 16px 0 10px;
+  font-size: clamp(20px, 2.5vw, 26px);
+  line-height: 1.4;
+}
+
+.journal-note h3 a {
+  color: var(--ink);
+}
+
+.journal-note h3 a:hover {
+  color: var(--accent-dark);
+}
+
+.journal-note-description {
+  max-width: 52em;
+  margin: 0;
+  color: var(--body-copy);
+  line-height: 1.8;
+}
+
+.journal-note-footer {
+  justify-content: space-between;
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.journal-note-read {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--accent-dark);
+  font-size: 14px;
+  font-weight: 650;
+}
+
 .media-journal-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -103,7 +212,7 @@
   overflow-wrap: anywhere;
 }
 
-.media-journal-copy h2 {
+.media-journal-copy h3 {
   margin: 0;
   font-size: clamp(16px, 1.8vw, 22px);
   line-height: 1.3;

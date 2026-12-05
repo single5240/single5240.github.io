@@ -4,8 +4,10 @@
     <a class="brand" href="{{ '/' | relative_url }}" aria-label="single5240 首页"><span class="brand-mark" aria-hidden="true">s5<span>.</span></span><span>single5240<span class="brand-caption"> / 工程笔记</span></span></a>
     <div class="nav-actions">
       <div class="nav-links">
+        {% assign active_section = page.section %}
+        {% if active_section == nil and page.layout == 'article' %}{% assign active_section = 'articles' %}{% endif %}
         {% for item in site.data.navigation %}
-        <a href="{{ item.url | relative_url }}"{% if page.section == item.section or page.layout == 'article' and item.section == 'articles' %} aria-current="page"{% endif %}>{{ item.label }}</a>
+        <a href="{{ item.url | relative_url }}"{% if active_section == item.section %} aria-current="page"{% endif %}>{{ item.label }}</a>
         {% endfor %}
       </div>
       <div class="system-status" aria-label="北京时间" title="当前北京时间">

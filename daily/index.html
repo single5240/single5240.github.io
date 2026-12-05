@@ -1,11 +1,12 @@
 ---
 layout: frame
 title: 生活
-description: 生活中的读书与观影记录，收藏喜欢的书籍与电影。
+description: 记录日常随想、影评与读后感，也收藏喜欢的书籍与电影。
 section: daily
 wide: true
 permalink: /daily/index.html
 ---
+{% assign notes = site.notes | sort: 'date' | reverse %}
 {% assign books = site.data.daily_records.entries | where: 'type', 'book' %}
 {% assign movies = site.data.daily_records.entries | where: 'type', 'movie' | where: 'show_on_daily', true %}
 {% assign records = books | concat: movies %}
@@ -15,36 +16,77 @@ permalink: /daily/index.html
     <h1>{{ page.title | escape }}</h1>
   </header>
 
-  {% if records.size > 0 %}
-  <ul class="media-journal-gallery" aria-label="书籍与电影">
-    {% for record in records %}
-    {% assign poster_loading = 'lazy' %}
-    {% if forloop.index <= 4 %}{% assign poster_loading = 'eager' %}{% endif %}
-    <li class="media-journal-card">
-      <article>
-        {% if record.cover %}
-          {% if record.cover_source %}
-          <a class="media-journal-cover" href="{{ record.cover_source | escape }}" aria-label="查看《{{ record.title | escape }}》封面来源">
+  <section class="journal-notes" id="notes" aria-labelledby="notes-title">
+    <div class="journal-section-heading">
+      <div>
+        <h2 id="notes-title">随记</h2>
+        <p>记下日常，也写影评和读后感。</p>
+      </div>
+      <span class="media-journal-count">{{ notes.size }} 篇</span>
+    </div>
+    {% if notes.size > 0 %}
+    <ul class="journal-note-list">
+      {% for note in notes %}
+      <li>
+        <article class="journal-note">
+          <div class="journal-note-meta">
+            <span class="journal-note-category">{{ note.category | escape }}</span>
+            <time datetime="{{ note.date | date_to_xmlschema }}">{{ note.date | date: '%Y.%m.%d' }}</time>
+            {% if note.status %}<span>{{ note.status | escape }}</span>{% endif %}
+          </div>
+          <h3><a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a></h3>
+          <p class="journal-note-description">{{ note.description | escape }}</p>
+          <div class="journal-note-footer">
+            <div class="journal-note-tags">{% for tag in note.tags limit: 3 %}<span># {{ tag | escape }}</span>{% endfor %}</div>
+            <a class="journal-note-read" href="{{ note.url | relative_url }}" aria-label="阅读全文：{{ note.title | escape }}">阅读全文 <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="media-journal-empty">还没有随记，等下一次想写点什么的时候。</p>
+    {% endif %}
+  </section>
+
+  <section id="books-and-films" aria-labelledby="books-and-films-title">
+    <div class="journal-section-heading">
+      <div>
+        <h2 id="books-and-films-title">书与影</h2>
+        <p>收藏喜欢的书籍与电影。</p>
+      </div>
+    </div>
+    {% if records.size > 0 %}
+    <ul class="media-journal-gallery" aria-label="书籍与电影">
+      {% for record in records %}
+      {% assign poster_loading = 'lazy' %}
+      {% if forloop.index <= 4 %}{% assign poster_loading = 'eager' %}{% endif %}
+      <li class="media-journal-card">
+        <article>
+          {% if record.cover %}
+            {% if record.cover_source %}
+            <a class="media-journal-cover" href="{{ record.cover_source | escape }}" aria-label="查看《{{ record.title | escape }}》封面来源">
+            {% endif %}
+            <img src="{{ record.cover | relative_url }}" alt="{{ record.title | escape }}封面" width="{{ record.cover_width }}" height="{{ record.cover_height }}" loading="{{ poster_loading }}" decoding="async">
+            {% if record.cover_source %}</a>{% endif %}
           {% endif %}
-          <img src="{{ record.cover | relative_url }}" alt="{{ record.title | escape }}封面" width="{{ record.cover_width }}" height="{{ record.cover_height }}" loading="{{ poster_loading }}" decoding="async">
-          {% if record.cover_source %}</a>{% endif %}
-        {% endif %}
-        <div class="media-journal-copy">
-          <h2>{{ record.title | escape }}</h2>
-          {% if record.original_title %}<p class="media-journal-original" lang="{{ record.original_language | default: 'en' | escape }}">{{ record.original_title | escape }}</p>{% endif %}
-          {% if record.creator or record.year %}
-          <p class="media-journal-meta">
-            {% if record.creator %}<span>{{ record.creator | escape }}</span>{% endif %}
-            {% if record.year %}<span>{{ record.year | escape }}</span>{% endif %}
-          </p>
-          {% endif %}
-          {% if record.note %}<p class="media-journal-note">{{ record.note | escape | newline_to_br }}</p>{% endif %}
-        </div>
-      </article>
-    </li>
-    {% endfor %}
-  </ul>
-  {% else %}
-  <p class="media-journal-empty">暂无读书与观影记录。</p>
-  {% endif %}
+          <div class="media-journal-copy">
+            <h3>{{ record.title | escape }}</h3>
+            {% if record.original_title %}<p class="media-journal-original" lang="{{ record.original_language | default: 'en' | escape }}">{{ record.original_title | escape }}</p>{% endif %}
+            {% if record.creator or record.year %}
+            <p class="media-journal-meta">
+              {% if record.creator %}<span>{{ record.creator | escape }}</span>{% endif %}
+              {% if record.year %}<span>{{ record.year | escape }}</span>{% endif %}
+            </p>
+            {% endif %}
+            {% if record.note %}<p class="media-journal-note">{{ record.note | escape | newline_to_br }}</p>{% endif %}
+          </div>
+        </article>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="media-journal-empty">暂无读书与观影记录。</p>
+    {% endif %}
+  </section>
 </div>
