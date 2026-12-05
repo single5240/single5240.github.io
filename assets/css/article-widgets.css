@@ -234,6 +234,94 @@
 .aiw-log-warn { color: #f39c12; }
 .aiw-log-error { color: #ff6b6b; font-weight: 700; }
 
+/* Measurement state machine */
+#measurement-fsm-demo-app [hidden] { display: none; }
+
+#measurement-fsm-demo-app :is(button, select) { min-height: 40px; }
+
+#measurement-fsm-demo-app select {
+  max-width: 100%;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+}
+
+#measurement-fsm-demo-app select:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+#measurement-fsm-demo-app [aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: default;
+}
+
+#measurement-fsm-demo-app [data-next] {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+#measurement-fsm-demo-app .measurement-fsm-states {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 110px), 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#measurement-fsm-demo-app .measurement-fsm-states li {
+  margin: 0;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+#measurement-fsm-demo-app .measurement-fsm-states code {
+  display: block;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+}
+
+#measurement-fsm-demo-app [aria-current="step"] {
+  border-color: var(--accent);
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-weight: 750;
+}
+
+#measurement-fsm-demo-app .measurement-fsm-log {
+  max-height: 13rem;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  margin: 0;
+  padding: 8px 14px;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--code-bg);
+  color: var(--code-ink);
+  font-size: 0.8125rem;
+}
+
+#measurement-fsm-demo-app .measurement-fsm-log li { margin: 0; }
+#measurement-fsm-demo-app .measurement-fsm-log li + li { margin-top: 6px; }
+
+#measurement-fsm-demo-app .measurement-fsm-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
 /* FSM Specific Styles */
 .fsm-states-grid {
   display: grid;

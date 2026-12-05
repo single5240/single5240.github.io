@@ -55,6 +55,60 @@ tags: [状态机, C语言, 裸机架构, 异步外设]
 
 但编号只能保护**结果归属**，不能保护**内存归属**。如果 A 的 DMA 仍在写内存，忽略 A 的通知也无法防止它覆盖 B 的缓冲区。因此“用户不再需要结果”和“硬件不再占用资源”是两个事实。只有驱动明确保证取消返回时硬件已停止，才可以省掉 `STOPPING`。
 
+## 交互演示：逐步推进一次测量
+
+<section class="article-interactive-widget" id="measurement-fsm-demo-app" aria-labelledby="measurement-fsm-title">
+  <div class="aiw-header">
+    <h3 class="aiw-title" id="measurement-fsm-title">测量状态机模拟器</h3>
+    <p class="aiw-desc">选择场景后逐步投递事件，也可以自由操作。模拟时钟只在投递“推进 100 ms”时前进，转换、读取和停止分别从进入该阶段时计时。</p>
+  </div>
+  <noscript><p>启用 JavaScript 后可运行模拟器。上方的转移表列出了完整的状态变化。</p></noscript>
+  <div class="aiw-body measurement-fsm-body" hidden>
+    <div class="aiw-controls">
+      <label for="measurement-fsm-scenario">演示场景</label>
+      <select id="measurement-fsm-scenario">
+        <option value="normal">正常测量与重复通知</option>
+        <option value="late">取消测量与迟到通知</option>
+        <option value="timeout">阶段超时与故障恢复</option>
+        <option value="manual">自由操作</option>
+      </select>
+      <button class="aiw-btn" type="button" data-action="reset">重置演示</button>
+    </div>
+    <ol class="measurement-fsm-states" aria-label="状态列表">
+      <li data-state="IDLE" aria-current="step">空闲 <code>IDLE</code></li>
+      <li data-state="WAIT_READY">等待转换 <code>WAIT_READY</code></li>
+      <li data-state="READING">等待读取 <code>READING</code></li>
+      <li data-state="STOPPING">停止中 <code>STOPPING</code></li>
+      <li data-state="FAULT">故障 <code>FAULT</code></li>
+    </ol>
+    <div class="aiw-stats">
+      <div class="aiw-stat-item"><span class="aiw-stat-label">模拟时钟</span><span class="aiw-stat-value" data-stat="time">0 ms</span></div>
+      <div class="aiw-stat-item"><span class="aiw-stat-label">缓冲区归属</span><span class="aiw-stat-value" data-stat="owner">可用</span></div>
+      <div class="aiw-stat-item"><span class="aiw-stat-label">发布结果</span><span class="aiw-stat-value" data-stat="published">0 次</span></div>
+      <div class="aiw-stat-item"><span class="aiw-stat-label">丢弃旧通知</span><span class="aiw-stat-value" data-stat="discarded">0 条</span></div>
+    </div>
+    <div class="aiw-controls" data-controls="guided">
+      <button class="aiw-btn primary" type="button" data-action="next">执行下一步</button>
+      <span data-next></span>
+    </div>
+    <div class="aiw-controls" data-controls="manual" role="group" aria-label="手动投递事件" hidden>
+      <button class="aiw-btn" type="button" data-event="start">启动</button>
+      <button class="aiw-btn" type="button" data-event="ready">转换就绪</button>
+      <button class="aiw-btn" type="button" data-event="done">当前请求读取完成</button>
+      <button class="aiw-btn" type="button" data-event="late">上笔请求读取完成</button>
+      <button class="aiw-btn" type="button" data-event="cancel">取消</button>
+      <button class="aiw-btn" type="button" data-event="stopped">驱动确认停止</button>
+      <button class="aiw-btn" type="button" data-event="tick">推进 100 ms</button>
+      <button class="aiw-btn" type="button" data-event="recover">驱动恢复成功</button>
+    </div>
+    <div>
+      <p class="aiw-section-title" id="measurement-fsm-log-title">最近事件</p>
+      <ol class="measurement-fsm-log" aria-labelledby="measurement-fsm-log-title"></ol>
+      <p class="measurement-fsm-announcement" role="status"></p>
+    </div>
+  </div>
+</section>
+
 ## 把等待写成会返回的 C 代码
 
 阻塞写法把进度留在函数调用栈中：启动转换，停在 `while (!sensor_ready())`，就绪后再读取。非阻塞写法把进度放在结构体里。以下是 `switch (m->state)` 中的一个分支，不是完整驱动。约定驱动查询和启动接口都能快速返回，业务状态只由主循环修改，`begin_stop()` 发起停止后立即返回。
