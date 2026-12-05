@@ -169,6 +169,66 @@ entries:
     cover_source: "https://fiwi-server2.ub.uzh.ch/browserecord_sub.php?id=V1059717"
 
   - type: movie
+    show_on_daily: true
+    title: "蜘蛛侠：崭新之日"
+    original_title: "Spider-Man: Brand New Day"
+    original_language: en
+    creator: "德斯汀·丹尼尔·克里顿"
+    year: 2026
+    cover: /assets/images/movies/spider-man-brand-new-day.webp
+    cover_width: 1000
+    cover_height: 1500
+    cover_source: "https://www.sonypictures.com/movies/spidermanbrandnewday"
+
+  - type: movie
+    show_on_daily: true
+    title: "蜘蛛侠：平行宇宙"
+    original_title: "Spider-Man: Into the Spider-Verse"
+    original_language: en
+    creator: "鲍勃·佩尔西凯蒂、彼得·拉姆齐、罗德尼·罗斯曼"
+    year: 2018
+    cover: /assets/images/movies/spider-man-into-the-spider-verse.webp
+    cover_width: 1000
+    cover_height: 1500
+    cover_source: "https://www.sonypictures.com/movies/spidermanintothespiderverse"
+
+  - type: movie
+    show_on_daily: true
+    title: "蜘蛛侠：纵横宇宙"
+    original_title: "Spider-Man: Across the Spider-Verse"
+    original_language: en
+    creator: "乔伊姆·多斯·桑托斯、凯普·鲍尔斯、贾斯汀·K·汤普森"
+    year: 2023
+    cover: /assets/images/movies/spider-man-across-the-spider-verse.webp
+    cover_width: 1000
+    cover_height: 1500
+    cover_source: "https://www.sonypictures.com/movies/spidermanacrossthespiderverse"
+
+  - type: movie
+    show_on_daily: true
+    title: "崖上的波妞"
+    original_title: "崖の上のポニョ"
+    original_language: ja
+    creator: "宫崎骏"
+    year: 2008
+    cover: /assets/images/movies/ponyo.webp
+    cover_width: 750
+    cover_height: 1061
+    cover_source: "https://www.ghibli.jp/works/ponyo/"
+
+  - type: movie
+    show_on_daily: true
+    title: "起风了"
+    original_title: "風立ちぬ"
+    original_language: ja
+    creator: "宫崎骏"
+    year: 2013
+    cover: /assets/images/movies/the-wind-rises.webp
+    cover_width: 750
+    cover_height: 1061
+    cover_source: "https://www.ghibli.jp/works/kazetachinu/"
+
+  - type: movie
     title: "上帝之国"
     original_title: "God’s Own Country"
     original_language: en
